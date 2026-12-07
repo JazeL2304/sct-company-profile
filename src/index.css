@@ -1,3 +1,85 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body { background: #EFEFEC; color: #16181D; -webkit-font-smoothing: antialiased; }
+  section { scroll-margin-top: 84px; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #F2A93B; outline-offset: 4px; }
+  ::selection { background: #1F3FB0; color: #fff; }
+}
+
+@layer components {
+  .d { font-family: 'Inter Tight', sans-serif; letter-spacing: -0.03em; }
+  .label { font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  @media (min-width: 768px) { .wrap { padding-left: 176px; } }
+}
+
+@keyframes mq { to { transform: translateX(-50%); } }
+.mq { animation: mq 38s linear infinite; }
+.row:hover { background: #1F3FB0; color: #fff; }
+.row:hover .rl { color: #D6DEFA; }
+.ar { transition: transform .3s; }
+.lk:hover .ar, .lk:focus-visible .ar { transform: translateX(6px); }
+/* teks hero masih transparan sebelum di-scroll: tetap tampak saat tombolnya difokus keyboard */
+.herocopy:focus-within { opacity: 1 !important; }
+
+/* Hover = fokus keyboard; durasi 0,3 dtk, kurva ~ power2.out */
+.ml a, .ml-ar, .svc, .svc h3, .svc li span, .svc li svg, .adv div, .val div:first-child {
+  transition: transform .3s cubic-bezier(.25,.46,.45,.94), opacity .3s cubic-bezier(.25,.46,.45,.94),
+    background-color .3s cubic-bezier(.25,.46,.45,.94), color .3s cubic-bezier(.25,.46,.45,.94),
+    border-color .3s cubic-bezier(.25,.46,.45,.94), box-shadow .3s cubic-bezier(.25,.46,.45,.94);
+}
+/* .adv/.val juga di-tween GSAP (reveal): jangan transisikan transform/opacity-nya */
+.adv, .val { transition: background-color .3s cubic-bezier(.25,.46,.45,.94), border-color .3s cubic-bezier(.25,.46,.45,.94); }
+.ml-ar { opacity: 0; transform: translateX(-8px); }
+.ml a:hover, .ml a:focus-visible { transform: translateX(16px); }
+.ml a:hover .ml-ar, .ml a:focus-visible .ml-ar { opacity: 1; transform: none; }
+.ml:has(a:hover, a:focus-visible) a:not(:hover):not(:focus-visible) { opacity: .4; }
+
+.svc:hover, .svc:focus-visible { transform: translateY(-6px); box-shadow: 0 18px 40px -18px rgba(22,24,29,.45); }
+.svc:hover h3, .svc:focus-visible h3 { transform: translateX(8px); }
+.svc li svg { opacity: 0; transform: translateX(-6px); }
+.svc li:hover span, .svc li:focus-visible span { transform: translateX(8px); }
+.svc li:hover svg, .svc li:focus-visible svg { opacity: 1; transform: none; }
+
+.adv:hover, .adv:focus-visible { background: #F4F5F8; border-color: #1F3FB0; }
+.adv:hover div, .adv:focus-visible div { color: #1F3FB0; }
+
+.val:hover, .val:focus-visible { background: #1F3FB0; }
+.val:hover div:first-child, .val:focus-visible div:first-child { transform: translateY(-4px); }
+
+/* Marquee diam: tampilkan nama utuh di tengah (di belakang rumah), muat di lebar layar (lebar teks kira-kira 11em) */
+/* Hover = fokus keyboard, 0,2-0,35 dtk */
+.hero-cta { transition: background-color .25s cubic-bezier(.25,.46,.45,.94), transform .25s cubic-bezier(.25,.46,.45,.94); }
+.hero-cta:hover, .hero-cta:focus-visible { background: #F2A93B; transform: scale(1.03); }
+
+.visi h3::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #1F3FB0;
+  transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.25,.46,.45,.94); }
+.visi:hover h3::after { transform: scaleX(1); }
+.visi p { transition: color .3s cubic-bezier(.25,.46,.45,.94); }
+.visi:hover p { color: #17318C; }
+
+/* li Misi juga di-tween GSAP (reveal): transform hanya pada span di dalamnya */
+.misi li { transition: background-color .3s cubic-bezier(.25,.46,.45,.94), border-color .3s cubic-bezier(.25,.46,.45,.94); }
+.misi li span, .misi li svg { display: inline-block; transition: transform .3s cubic-bezier(.25,.46,.45,.94), opacity .3s cubic-bezier(.25,.46,.45,.94); }
+.misi li svg { opacity: 0; transform: translateX(-6px); }
+.misi li:hover { background: rgba(228,230,236,.7); border-color: #1F3FB0; }
+.misi li:hover span { transform: translateX(10px); }
+.misi li:hover svg { opacity: 1; transform: none; }
+
+.about-big .w { transition: color .2s cubic-bezier(.25,.46,.45,.94); }
+.about-big .w:hover { color: #16181D; }
+.about-sub { transition: color .3s cubic-bezier(.25,.46,.45,.94); }
+.about-sub:hover { color: #16181D; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mq { animation: none; display: block; text-align: center; }
+  .mq > span { padding-right: 0; font-size: min(190px, calc((100vw - 64px) / 11.3)); }
+  .mq > span + span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  /* HP: dua baris ("PT. Sumber / Cahaya Timur"), baris terpanjang kira-kira 6em */
+  .mq > span { white-space: normal; font-size: min(88px, calc((100vw - 64px) / 6.2)); }
+}

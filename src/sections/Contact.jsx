@@ -1,87 +1,34 @@
 import React from 'react';
-import { Phone, Mail, MapPin } from 'lucide-react';
+
+const phoneNumber = '6282299958955';
+const message = 'Halo PT. Sumber Cahaya Timur, saya ingin bertanya mengenai layanan Anda.';
+const email = 'sumbercahayatimur88@gmail.com';
+const subject = 'Pertanyaan mengenai PT. Sumber Cahaya Timur';
+const body = 'Halo PT. Sumber Cahaya Timur,%0D%0A%0D%0ASaya ingin bertanya mengenai...';
+
+const contacts = [
+  { title: 'Alamat', href: 'https://maps.app.goo.gl/1hYzfWX1VSeqAqAj8?g_st=ic', text: <>Perum Lestari Land Blok E No. 3<br />Kel. Talete Dua, Kec. Tomohon Tengah, Kota Tomohon 95442</>, hint: 'Klik untuk buka Maps' },
+  { title: 'Telepon', href: `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, text: '+62 822-9995-8955', hint: 'Klik untuk chat WhatsApp' },
+  { title: 'Email', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${body}`, text: email, hint: 'Klik untuk kirim email' },
+];
 
 export default function Contact() {
-  // Function to open WhatsApp
-  const openWhatsApp = () => {
-    // Format: 62 (Indonesia country code) + phone number without leading 0
-    const phoneNumber = '6282299958955'; // 082299958955 -> 6282299958955
-    const message = 'Halo PT. Sumber Cahaya Timur, saya ingin bertanya mengenai layanan Anda.';
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
-  };
-
-  // Fungsi untuk membuka Gmail Compose langsung di browser
-const openEmail = () => {
-  const email = 'sumbercahayatimur88@gmail.com';
-  const subject = 'Pertanyaan mengenai PT. Sumber Cahaya Timur';
-  const body = 'Halo PT. Sumber Cahaya Timur,%0D%0A%0D%0ASaya ingin bertanya mengenai...';
-  
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${body}`;
-  
-  window.open(gmailUrl, '_blank'); // buka di tab baru
-};
-  // Function to open Google Maps
-  const openMaps = () => {
-    const mapsUrl = `https://maps.app.goo.gl/1hYzfWX1VSeqAqAj8?g_st=ic`;
-    window.open(mapsUrl, '_blank');
-  };
-
   return (
-    <section id="contact" className="py-20 bg-gray-800 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Hubungi Kami</h2>
-          <div className="w-20 h-1 bg-blue-500 mx-auto"></div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
-          {/* Alamat - Clickable */}
-          <div 
-            className="text-center cursor-pointer hover:transform hover:scale-105 transition-all duration-300 group"
-            onClick={openMaps}
-          >
-            <div className="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500 transition-colors">
-              <MapPin className="h-8 w-8" />
-            </div>
-            <h3 className="font-bold mb-2 text-xl group-hover:text-blue-400 transition-colors">Alamat</h3>
-            <p className="text-gray-300 group-hover:text-white transition-colors">
-              Perum Lestari Land Blok E No. 3<br />
-              Kel. Talete Dua, Kec. Tomohon Tengah, Kota Tomohon 95442
-            </p>
-            <p className="text-sm text-blue-400 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              Klik untuk buka Maps
-            </p>
-          </div>
-
-          {/* Telepon - Clickable (WhatsApp) */}
-          <div 
-            className="text-center cursor-pointer hover:transform hover:scale-105 transition-all duration-300 group"
-            onClick={openWhatsApp}
-          >
-            <div className="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500 transition-colors">
-              <Phone className="h-8 w-8" />
-            </div>
-            <h3 className="font-bold mb-2 text-xl group-hover:text-green-400 transition-colors">Telepon</h3>
-            <p className="text-gray-300 group-hover:text-white transition-colors">+62 822-9995-8955</p>
-            <p className="text-sm text-green-400 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              Klik untuk chat WhatsApp
-            </p>
-          </div>
-
-          {/* Email - Clickable */}
-          <div 
-            className="text-center cursor-pointer hover:transform hover:scale-105 transition-all duration-300 group"
-            onClick={openEmail}
-          >
-            <div className="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500 transition-colors">
-              <Mail className="h-8 w-8" />
-            </div>
-            <h3 className="font-bold mb-2 text-xl group-hover:text-blue-400 transition-colors">Email</h3>
-            <p className="text-gray-300 group-hover:text-white transition-colors">sumbercahayatimur88@gmail.com</p>
-            <p className="text-sm text-blue-400 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              Klik untuk kirim email
-            </p>
+    <section id="contact" data-sec className="p-6 max-md:p-3 min-[1360px]:pl-[136px]">
+      <div data-fx="wipe" className="bg-[#1F3FB0] text-white rounded-[10px] pt-[120px] pb-[104px] max-md:pt-20 max-md:pb-16">
+        <div className="wrap md:pl-[152px] min-[1360px]:pl-[120px]">
+          <h2 className="d text-[112px] max-md:text-[40px] font-semibold leading-[0.95] mb-20 max-md:mb-12">Hubungi Kami</h2>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-x-12 gap-y-10 border-t border-white/30 pt-9">
+            {contacts.map((c) => (
+              <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className="lk block text-white">
+                <div className="d text-[26px] font-semibold flex items-center gap-2.5">
+                  {c.title}
+                  <svg className="ar" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                </div>
+                <p className="mt-3.5 text-[17px] leading-[1.6] text-[#DDE3F8] [overflow-wrap:anywhere]">{c.text}</p>
+                <p className="mt-3 text-sm underline underline-offset-4">{c.hint}</p>
+              </a>
+            ))}
           </div>
         </div>
       </div>

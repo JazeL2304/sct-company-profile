@@ -1,47 +1,28 @@
 import React from 'react';
-import { Users } from 'lucide-react';
+
+const groups = [
+  { title: 'Dewan Komisaris', people: [['Roni.S.T', 'Komisaris Utama'], ['Jason Lim. S.T, B. Eng (Hons)', 'Komisaris']] },
+  { title: 'Direksi', people: [['Imelda Potu. S.E', 'Direktur Utama'], ['Jastin Lim', 'Direktur']] },
+];
 
 export default function Organization() {
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">Struktur Organisasi</h2>
-          <div className="w-20 h-1 bg-blue-600 mx-auto"></div>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6">
-            <h4 className="text-xl font-bold mb-6 text-gray-800 text-center">Dewan Komisaris</h4>
-            <div className="space-y-4">
-              <div className="bg-white rounded-lg p-4 text-center shadow">
-                <Users className="h-10 w-10 text-blue-600 mx-auto mb-2" />
-                <h5 className="font-bold text-gray-800">Roni.S.T</h5>
-                <p className="text-sm text-gray-600">Komisaris Utama</p>
-              </div>
-              <div className="bg-white rounded-lg p-4 text-center shadow">
-                <Users className="h-10 w-10 text-blue-600 mx-auto mb-2" />
-                <h5 className="font-bold text-gray-800">Jason Lim. S.T, B. Eng (Hons)</h5>
-                <p className="text-sm text-gray-600">Komisaris</p>
-              </div>
+    <section data-sec className="bg-white pt-36 pb-[136px]">
+      <div className="wrap">
+        <h2 data-fx="up" className="d text-[88px] max-md:text-[40px] font-semibold leading-none mb-[72px]">Struktur Organisasi</h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-x-12 gap-y-14">
+          {groups.map((g) => (
+            <div key={g.title}>
+              <h3 data-fx="up" className="d label mb-3.5">{g.title}</h3>
+              <div data-fx="draw" className="h-0.5 bg-[#16181D] origin-left" />
+              {g.people.map(([name, role]) => (
+                <div key={name} className="row px-4 py-[26px] border-b border-[#D3D4CF] transition-colors duration-300">
+                  <div className="d text-[30px] max-md:text-[24px] font-semibold">{name}</div>
+                  <div className="rl mt-1.5 text-[15px] text-[#5B6070] transition-colors duration-300">{role}</div>
+                </div>
+              ))}
             </div>
-          </div>
-
-          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6">
-            <h4 className="text-xl font-bold mb-6 text-gray-800 text-center">Direksi</h4>
-            <div className="space-y-4">
-              <div className="bg-white rounded-lg p-4 text-center shadow">
-                <Users className="h-10 w-10 text-green-600 mx-auto mb-2" />
-                <h5 className="font-bold text-gray-800">Imelda Potu. S.E</h5>
-                <p className="text-sm text-gray-600">Direktur Utama</p>
-              </div>
-              <div className="bg-white rounded-lg p-4 text-center shadow">
-                <Users className="h-10 w-10 text-green-600 mx-auto mb-2" />
-                <h5 className="font-bold text-gray-800">Jastin Lim</h5>
-                <p className="text-sm text-gray-600">Direktur</p>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
