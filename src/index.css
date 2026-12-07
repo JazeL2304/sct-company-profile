@@ -12,6 +12,8 @@
 @layer components {
   .d { font-family: 'Inter Tight', sans-serif; letter-spacing: -0.03em; }
   .label { font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
+  /* tinggi pin tetap saat address bar HP muncul/hilang; 100vh hanya cadangan browser lama */
+  .stage-h { height: calc(100vh - 84px); height: calc(100svh - 84px); }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   @media (min-width: 768px) { .wrap { padding-left: 176px; } }
 }

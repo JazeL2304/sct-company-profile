@@ -35,8 +35,11 @@ export default function App() {
         gsap.from(el, { scaleX: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }),
       );
     }
-    // Tinggi teks berubah saat font Google selesai dimuat: hitung ulang posisi trigger.
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    // Font Google dan gambar mengubah tinggi konten: hitung ulang posisi pin setelah dimuat.
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    if (document.readyState !== 'complete') window.addEventListener('load', refresh, { once: true });
+    return () => window.removeEventListener('load', refresh);
   });
 
   return (

@@ -15,8 +15,9 @@ export default function Projects() {
   const root = useRef(null);
 
   useGSAP(() => {
-    // Mobile: tanpa pin, cukup scroll horizontal biasa (CSS scroll-snap).
-    gsap.matchMedia().add('(min-width: 768px)', () => {
+    // Pin + geser horizontal di semua ukuran; efek 3D di HP lebih halus.
+    gsap.matchMedia().add({ mobile: '(max-width: 767px)', desktop: '(min-width: 768px)' }, (ctx) => {
+      const fx = ctx.conditions.mobile ? { rot: 15, shrink: 0.06, shift: 20 } : { rot: 32, shrink: 0.1, shift: 50 };
       const q = gsap.utils.selector(root);
       const [stage] = q('[data-stage]');
       const [track] = q('[data-track]');
@@ -29,12 +30,12 @@ export default function Projects() {
         cards.forEach((c) => {
           const r = c.getBoundingClientRect();
           const rel = gsap.utils.clamp(-1, 1, (r.left + r.width / 2 - vw / 2) / vw);
-          gsap.set(c, { transformPerspective: 1400, rotationY: rel * -32, scale: 1 - Math.abs(rel) * 0.1 });
-          gsap.set(c.querySelector('img'), { x: rel * -50, scale: 1.15 });
+          gsap.set(c, { transformPerspective: 1400, rotationY: rel * -fx.rot, scale: 1 - Math.abs(rel) * fx.shrink });
+          gsap.set(c.querySelector('img'), { x: rel * -fx.shift, scale: 1.15 });
         });
       };
 
-      gsap.to(track, {
+      gsap.fromTo(track, { x: 0 }, {
         x: () => -dist(),
         ease: 'none',
         onUpdate: tilt,
@@ -46,11 +47,11 @@ export default function Projects() {
 
   return (
     <section id="projects" data-sec ref={root} className="relative bg-[#16181D] text-white">
-      <div data-stage className="flex items-center md:h-[calc(100svh-84px)] md:overflow-hidden max-md:py-24 max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:scroll-pl-6">
-        <div data-track className="flex items-center gap-14 max-md:gap-6 w-max pl-[176px] pr-[120px] max-md:px-6">
-          <h2 className="d text-[88px] max-md:text-[40px] font-semibold leading-none w-[420px] max-md:w-[240px] flex-none snap-start">Klien &amp; Proyek Kami</h2>
+      <div data-stage className="stage-h flex items-center overflow-hidden">
+        <div data-track className="flex items-center gap-14 max-md:gap-5 w-max pl-[176px] pr-[120px] max-md:px-5">
+          <h2 className="d text-[88px] max-md:text-[40px] font-semibold leading-none w-[420px] max-md:w-[80vw] flex-none">Klien &amp; Proyek Kami</h2>
           {projects.map((p) => (
-            <a key={p.name} data-card href={p.link} target="_blank" rel="noopener noreferrer" className="lk block w-[620px] max-md:w-[80vw] flex-none text-white snap-start">
+            <a key={p.name} data-card href={p.link} target="_blank" rel="noopener noreferrer" className="lk block w-[620px] max-md:w-[80vw] flex-none text-white">
               <div className="h-[420px] max-md:h-[56vw] rounded-lg overflow-hidden bg-[#2A2D35]">
                 <img src={p.image} alt={p.name} className="w-full h-full object-cover scale-[1.15]" />
               </div>

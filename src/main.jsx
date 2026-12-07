@@ -8,6 +8,8 @@ import App from './App.jsx'
 import './index.css'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
+// HP: jangan refresh saat address bar muncul/hilang (penyebab pin melompat)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

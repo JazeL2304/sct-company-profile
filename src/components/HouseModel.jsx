@@ -21,7 +21,7 @@ const d3 = { position: 'absolute', left: 0, top: 0, width: 0, height: 0, transfo
 export default function HouseModel() {
   return (
     <div data-house aria-hidden="true" className="absolute z-[3] left-1/2 top-[54%] w-0 h-0">
-      <div className="absolute w-0 h-0 max-md:scale-[0.6]" style={{ perspective: 1300 }}>
+      <div className="absolute w-0 h-0 max-md:scale-[0.7]" style={{ perspective: 1300 }}>
         <div data-tilt style={{ ...d3, transform: 'rotateX(-18deg)' }}>
           <div data-spin style={{ ...d3, transform: 'rotateY(-35deg)' }}>
             <div data-part="base" style={{ position: 'absolute', left: -150, top: -120, width: 300, height: 240, background: '#9AA3B2', transform: 'rotateX(90deg) translateZ(-77px)' }} />

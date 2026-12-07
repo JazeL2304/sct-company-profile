@@ -25,9 +25,6 @@ export default function Hero() {
         .fromTo(q('[data-part="roof"]'), { opacity: 0 }, { opacity: 1, duration: 0.72, ease: 'none' }, 1.08);
     }
 
-    gsap.set(q('[data-tilt]'), { rotationX: -18 });
-    gsap.set(q('[data-spin]'), { rotationY: -35 });
-
     // Nama diam: satu baris (HP: dua baris), dikecilkan bila lebih lebar dari container.
     const [name] = q('h1');
     const fit = () => {
@@ -42,21 +39,28 @@ export default function Hero() {
     document.fonts?.ready.then(fit);
     window.addEventListener('resize', fit);
 
-    // Scroll (pin + scrub), posisi dalam satuan progres 0..1.
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: stage, start: 'top 84px', end: '+=1800', pin: true, scrub: 0.5, invalidateOnRefresh: true },
-    })
-      .to(q('[data-tilt]'), { rotationX: -26, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(q('[data-spin]'), { rotationY: 325, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(img, { opacity: 1, duration: 0.1 }, 0.55)
-      .to(img, { width: () => stage.clientWidth, height: () => stage.clientHeight, borderRadius: 0, duration: 0.4, ease: 'power3.out' }, 0.6)
-      .to(house, { scale: 1.9, duration: 0.4, ease: 'power3.out' }, 0.6)
-      .to(house, { opacity: 0, duration: 0.2 }, 0.6)
-      .to(q('[data-scrim]'), { opacity: 1, duration: 0.2 }, 0.75)
-      .to(mq, { opacity: 0, duration: 0.1 }, 0.6)
-      .fromTo(name, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.1, ease: 'power3.out' }, 0.84)
-      .to(q('.herocopy'), { opacity: 1, duration: 0.15 }, 0.85);
+    // Scroll (pin + scrub), posisi dalam satuan progres 0..1. Semua fromTo: nilai awal
+    // eksplisit, jadi refresh di tengah scroll (address bar HP) tidak menggeser state awal.
+    gsap.matchMedia().add({ mobile: '(max-width: 767px)', desktop: '(min-width: 768px)' }, (ctx) => {
+      const { mobile } = ctx.conditions;
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: stage, start: 'top 84px', end: '+=1800', pin: true, scrub: 0.5, invalidateOnRefresh: true },
+      })
+        .fromTo(q('[data-tilt]'), { rotationX: -18 }, { rotationX: -26, duration: 0.6, ease: 'power3.out' }, 0)
+        .fromTo(q('[data-spin]'), { rotationY: -35 }, { rotationY: 325, duration: 0.6, ease: 'power3.out' }, 0)
+        .fromTo(img, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.55)
+        // HP: kotak awal proporsional 70vw x 46vw, bukan strip 380x250 selebar layar
+        .fromTo(img,
+          { width: () => (mobile ? window.innerWidth * 0.7 : 380), height: () => (mobile ? window.innerWidth * 0.46 : 250), borderRadius: 6 },
+          { width: () => stage.clientWidth, height: () => stage.clientHeight, borderRadius: 0, duration: 0.4, ease: 'power3.out' }, 0.6)
+        .fromTo(house, { scale: 1 }, { scale: 1.9, duration: 0.4, ease: 'power3.out' }, 0.6)
+        .fromTo(house, { opacity: 1 }, { opacity: 0, duration: 0.2 }, 0.6)
+        .fromTo(q('[data-scrim]'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.75)
+        .fromTo(mq, { opacity: 1 }, { opacity: 0, duration: 0.1 }, 0.6)
+        .fromTo(name, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.1, ease: 'power3.out' }, 0.84)
+        .fromTo(q('.herocopy'), { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.85);
+    });
 
     return () => window.removeEventListener('resize', fit);
   }, { scope: root });
@@ -68,10 +72,10 @@ export default function Hero() {
 
   return (
     <section id="home" data-sec ref={root} className="relative">
-      <div data-stage className="relative h-[calc(100svh-84px)] overflow-hidden flex items-center justify-center">
-        <div data-heroimg className="relative z-[2] w-[380px] h-[250px] overflow-hidden rounded-[6px] bg-[#C8CCD4] opacity-0">
+      <div data-stage className="stage-h relative overflow-hidden flex items-center justify-center">
+        <div data-heroimg className="relative z-[2] w-[380px] h-[250px] max-md:w-[70vw] max-md:h-[46vw] overflow-hidden rounded-[6px] bg-[#C8CCD4]" style={{ opacity: 0 }}>
           <img src={backgroundHome} alt="" className="w-full h-full object-cover" />
-          <div data-scrim className="absolute inset-0 bg-[rgba(14,22,52,0.55)] opacity-0" />
+          <div data-scrim className="absolute inset-0 bg-[rgba(14,22,52,0.55)]" style={{ opacity: 0 }} />
         </div>
 
         <HouseModel />
@@ -83,19 +87,18 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Fase akhir di atas overlay: nama di tengah vertikal, teks + tombol di kiri bawah.
-            HP: nama di tengah ruang di atas teks supaya tidak bertumpuk. */}
+        {/* Fase akhir di atas overlay: nama di tengah vertikal, teks + tombol di kiri bawah. */}
         <div className="absolute inset-0 z-[4] flex flex-col text-white">
-          <div className="flex-1 flex items-center md:absolute md:inset-0">
+          <div className="absolute inset-0 flex items-center">
             <div className="w-full max-w-[1200px] mx-auto px-8">
               <div>
-                <h1 className="d inline-block whitespace-nowrap text-[clamp(44px,7vw,150px)] font-semibold leading-[1.02] opacity-0">
+                <h1 className="d inline-block whitespace-nowrap text-[clamp(44px,7vw,150px)] font-semibold leading-[1.02]" style={{ opacity: 0 }}>
                   PT. Sumber <br className="md:hidden" />Cahaya Timur
                 </h1>
               </div>
             </div>
           </div>
-          <div className="herocopy relative mt-auto w-full max-w-[1200px] mx-auto px-8 pb-14 flex flex-wrap items-end justify-between gap-6 opacity-0">
+          <div className="herocopy relative mt-auto w-full max-w-[1200px] mx-auto px-8 pb-14 max-md:pb-8 flex flex-wrap items-end justify-between gap-6 max-md:gap-4" style={{ opacity: 0 }}>
             <div className="max-w-[560px]">
               <p className="mb-2.5 text-[19px] font-semibold">Perdagangan Umum | Kontraktor Sipil | Developer Perumahan</p>
               <p className="text-[17px] leading-[1.6] text-[#DDE3F3]">Mitra terpercaya dalam menyediakan solusi konstruksi dan perdagangan berkualitas tinggi sejak 2022</p>
